@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(160deg, #85cafa, #e8c9fa, #fff0db);
+}
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    font-size: clamp(30px, 6vw, 55px);
+    text-shadow: 3px 5px 0 #8b9ed0;
+    z-index: 2;
+}
+
+.subtitle {
+    color: white;
+    font-size: 20px;
+}
+
+#open {
+    display: none;
+}
+
+.gift-area {
+    position: relative;
+    width: 300px;
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift {
+    font-size: 150px;
+    cursor: pointer;
+    display: block;
+    filter: drop-shadow(0 15px 10px #8768a2);
+    animation: giftBounce 1.3s infinite;
+    transition: .3s;
+}
+
+@keyframes giftBounce {
+    50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+#open:checked ~ .gift-area .gift {
+    display: none;
+}
+
+/* Confetti */
+
+.confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.piece {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 13px;
+    height: 22px;
+    border-radius: 4px;
+    background: #ff477e;
+}
+
+.piece:nth-child(2) { background: #ffda44; }
+.piece:nth-child(3) { background: #40d6ff; }
+.piece:nth-child(4) { background: #a76bff; }
+.piece:nth-child(5) { background: #55e69a; }
+.piece:nth-child(6) { background: #ff8544; }
+.piece:nth-child(7) { background: #fff; }
+
+#open:checked ~ .gift-area .confetti {
+    opacity: 1;
+}
+
+#open:checked ~ .gift-area .piece {
+    animation: explode 1.5s ease-out forwards;
+}
+
+.piece:nth-child(1) { --x: -150px; --y: -140px; }
+.piece:nth-child(2) { --x: 130px; --y: -160px; }
+.piece:nth-child(3) { --x: -180px; --y: 20px; }
+.piece:nth-child(4) { --x: 180px; --y: 30px; }
+.piece:nth-child(5) { --x: -90px; --y: 160px; }
+.piece:nth-child(6) { --x: 100px; --y: 150px; }
+.piece:nth-child(7) { --x: 0px; --y: -190px; }
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x),var(--y)) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Deer */
+
+.reveal {
+    display: none;
+    animation: deerAppear 1s ease-out;
+}
+
+@keyframes deerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(120px) scale(.3);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#open:checked ~ .gift-area .reveal {
+    display: block;
+}
+
+.deer {
+    font-size: 155px;
+    line-height: 1.2;
+    filter:
+        drop-shadow(5px 10px 5px #76533c)
+        drop-shadow(-3px -3px 2px #fff4d6);
+    transform: perspective(500px) rotateY(-8deg);
+    animation: deerBounce 2s infinite ease-in-out;
+}
+
+@keyframes deerBounce {
+    0%,100% { transform: translateY(0) rotateY(-8deg); }
+    50% { transform: translateY(-10px) rotateY(8deg); }
+}
+
+.sign {
+    background: linear-gradient(135deg, #ffe6a3, #c9874d);
+    color: #854326;
+    border: 8px solid #92552e;
+    border-radius: 18px;
+    padding: 12px 35px;
+    font-size: 65px;
+    font-weight: bold;
+    box-shadow: 0 10px 0 #704126, 0 15px 25px #8768a2;
+    transform: rotate(-3deg);
+    margin-top: -5px;
+}
+
+.message {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    text-shadow: 2px 3px #a06d9b;
+    margin-top: 20px;
+}
+
+.footer {
+    color: white;
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+.snow {
+    position: absolute;
+    top: -30px;
+    color: white;
+    font-size: 25px;
+    animation: snowfall 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<h1>🎄 Happy New Year 2027! 🎄</h1>
+<p class="subtitle">A special surprise for Mom ❤️</p>
+
+<input type="checkbox" id="open">
+
+<div class="gift-area">
+
+<label for="open" class="gift">🎁</label>
+
+<div class="confetti">
+    <span class="piece"></span>
+    <span class="piece"></span>
+    <span class="piece"></span>
+    <span class="piece"></span>
+    <span class="piece"></span>
+    <span class="piece"></span>
+    <span class="piece"></span>
+</div>
+
+<div class="reveal">
+
+    <div class="deer">🦌</div>
+
+    <div class="sign">2027</div>
+
+    <div class="message">
+        Happy New Year, Mom! ❤️
+        <br>
+        May all your dreams come true!
+        <br>
+        ✨🎄🎉✨
+    </div>
+
+</div>
+
+</div>
+
+<div class="footer">
+    Made with love for the best Mom in the world 💗
+</div>
+
+</div>
+
+</body>
+</html>
